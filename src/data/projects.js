@@ -66,6 +66,90 @@ const PROJECTS = [
   },
 
   {
+    id: 'analytics-hub',
+    slug: 'analytics-hub',
+    title: 'Analytics Hub',
+    badge: 'MCP',
+    role: 'Personal Tool · Design & Build',
+    period: '2026',
+    gif: 'analytics-hub.gif',
+    alt: 'An animated mark for Analytics Hub rather than a screen capture: a bar chart rising beside a climbing trend line, with the phrases Search Console, PostHog, opportunities and weekly wins.',
+    description:
+      'Search Console and PostHog for every one of my projects in one read-only dashboard, instead of a paid SEO tool. Projects discover themselves — any property my Google accounts can read becomes one, matched to the PostHog project its pageviews come from. There is no database: every number is fetched live and cached for minutes. The same data is exposed to AI assistants through eleven read-only MCP tools behind a full OAuth flow.',
+    tags: ['Next.js', 'TypeScript', 'Search Console API', 'PostHog', 'MCP', 'OAuth 2.0'],
+    link: 'https://github.com/snehshahh/analytics-hub',
+    linkLabel: 'View on GitHub',
+    detail: {
+      tagline: 'One dashboard for every project\u2019s search and product numbers \u2014 and an MCP server over the same data.',
+      overview: [
+        'Running several products means several analytics tabs, and the paid tools that stitch them together charge monthly for a view I could assemble myself. Search Console answers how people find a site; PostHog answers what they do once they arrive. Neither is useful without the other.',
+        'Analytics Hub puts both in one read-only page per project, adds the opportunities worth acting on, and drafts the week\u2019s wins. It keeps no database and invents no numbers: everything is fetched live from the two APIs and held in memory for a few minutes to stay inside quota.',
+      ],
+      highlights: [
+        { title: 'Projects find themselves', body: 'Every Search Console property the connected Google accounts can read becomes a project, matched automatically to the PostHog project its pageviews come from. Add a site to either and it appears \u2014 nothing is listed by hand.' },
+        { title: 'Search and product side by side', body: 'Clicks, impressions, CTR and average position next to users, sessions, top events and conversions, over 7, 28 or 90 days, each compared against the previous period.' },
+        { title: 'Opportunities, honestly scored', body: 'Low-CTR queries are compared against the site\u2019s own click-through rate at the same position rather than an industry benchmark, so the suggestions hold up.' },
+        { title: 'An MCP server over the same data', body: 'Eleven read-only tools at /api/mcp let an AI assistant query the same numbers, behind a complete OAuth authorization-server implementation with discovery, registration and token endpoints.' },
+        { title: 'No database at all', body: 'Nothing is stored. Each view calls Search Console and PostHog directly and caches the response in memory \u2014 fifteen minutes for search data, ten for product \u2014 which keeps the numbers current and the deployment stateless.' },
+        { title: 'Says where it is unsure', body: 'Search Console lags a few days and hides anonymised queries, so the totals and the per-query lists never quite reconcile. The interface and every MCP tool state that rather than papering over it.' },
+      ],
+      stack: [
+        { group: 'Frontend', items: ['Next.js 16 (App Router)', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Server components'] },
+        { group: 'Data sources', items: ['Google Search Console API', 'PostHog query API', 'Predefined HogQL only'] },
+        { group: 'Platform', items: ['google-auth-library', 'OAuth 2.0 + service accounts', 'MCP server', 'In-memory caching'] },
+      ],
+      contributions: [
+        'Designed and built the whole tool: the dashboard, the project discovery, the MCP server and the deployment.',
+        'Wrote the matching that pairs each Search Console property with the PostHog project its traffic belongs to, so projects need no manual configuration.',
+        'Implemented the OAuth authorization server the MCP endpoint sits behind \u2014 discovery documents, dynamic client registration, and the authorize and token endpoints.',
+        'Kept every figure sourced: live API reads, short-lived caches, and explicit notes wherever Google\u2019s own data is incomplete.',
+      ],
+      links: [{ label: 'Repository', href: 'https://github.com/snehshahh/analytics-hub' }],
+    },
+  },
+
+  {
+    id: 'reel-bot',
+    slug: 'reel-bot',
+    title: 'Reel Link Bot',
+    role: 'Personal Project · Automation',
+    period: '2026',
+    gif: 'reel-bot.gif',
+    alt: 'An animated mark for Reel Link Bot rather than a screen capture: a phone outline in which a reel plays, a keyword comment is typed, and a link returns.',
+    description:
+      'Creators post reels that say "comment GUIDE and I\u2019ll DM you the link". Forward one to this bot instead: it reads the caption, works out the keyword, follows and comments for you, then taps through the creator\u2019s multi-step auto-DM until a real link appears and forwards it back. Links are cached, so the next person asking for the same reel gets it instantly. It also paces itself like a person \u2014 quiet hours, uneven timing and idle browsing \u2014 and streams what it is doing to a live dashboard.',
+    tags: ['Python', 'instagrapi', 'Automation', 'Railway'],
+    detail: {
+      tagline: 'Forward it a reel; it does the commenting, the waiting and the button-tapping for you.',
+      overview: [
+        'A whole genre of reel ends with "comment GUIDE and I\u2019ll DM you the link". Doing that means commenting publicly under your own name, following someone you did not want to follow, then tapping through a chain of automated messages before a link finally arrives.',
+        'This bot absorbs all of it. You DM it the reel; its account does the commenting and the following, works through whatever button maze the creator\u2019s automation puts up, and sends back only the thing you wanted. Ask for a reel someone already requested and the cached link comes straight back, with no second comment.',
+      ],
+      highlights: [
+        { title: 'Reads the ask out of the caption', body: 'It parses the reel\u2019s caption to find the keyword the creator wants commented \u2014 GUIDE, LINK, whatever it happens to be \u2014 rather than being told each time.' },
+        { title: 'Taps through the maze', body: 'Creator automations run multi-step button flows: tap below, then follow me first, then here is the link. The bot picks the button most likely to lead to a link, skips the "no" and "later" branches, and only messages you when a real link button appears.' },
+        { title: 'Answers instantly the second time', body: 'Every resolved link is cached against its reel, so a repeat request is served immediately and no new comment is posted.' },
+        { title: 'Behaves like a person, not a script', body: 'It sleeps through configured quiet hours, checks DMs at uneven intervals, takes breaks, and between jobs it idly browses \u2014 feed, stories, Explore, searches with the occasional typo \u2014 picking a different activity level each day.' },
+        { title: 'A dashboard that mirrors the phone', body: 'A live page renders a phone showing what the account is doing right now: the reel being watched with its progress bar, a search being typed, the comment being posted, the DM buttons being tapped. Idle shows an inbox; quiet hours show a lock screen.' },
+        { title: 'Honest about the risk', body: 'The human-paced behaviour lowers the chance of the account being flagged. The project says plainly that it cannot remove it.' },
+      ],
+      stack: [
+        { group: 'Bot', items: ['Python 3.11', 'instagrapi', 'Session reuse', 'python-dotenv'] },
+        { group: 'Behaviour', items: ['Quiet hours', 'Randomised browsing', 'Per-day activity levels', 'Typing delays'] },
+        { group: 'Surface', items: ['Live dashboard', 'Phone mirror view', 'Image proxy', 'Password-gated'] },
+        { group: 'Delivery', items: ['Railway', 'Unit tests'] },
+      ],
+      contributions: [
+        'Built the whole bot: the DM intake, caption parsing, commenting and follow flow, and the link cache.',
+        'Wrote the traversal that works through a creator\u2019s multi-step auto-DM, choosing the button most likely to reach a link and ignoring dead ends.',
+        'Built the human-pacing layer \u2014 quiet hours, irregular check intervals, breaks and randomised browsing sessions \u2014 so the account does not read as a script.',
+        'Built the live dashboard, including the phone view that mirrors each action, and the proxy that serves Instagram thumbnails the dashboard could not otherwise display.',
+      ],
+      note: 'The repository is private, so this page describes the build rather than linking to the source.',
+    },
+  },
+
+  {
     id: 'ipomilega',
     slug: 'ipo-milega',
     title: 'IPO Milega',
