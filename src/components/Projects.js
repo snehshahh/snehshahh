@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import PROJECTS from '../data/projects';
 import './Projects.css';
 
-
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   typeof window.matchMedia === 'function' &&
@@ -13,17 +12,6 @@ const prefersReducedMotion = () =>
 const ProjectMedia = ({ project }) => {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(prefersReducedMotion);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = (event) => setReduceMotion(event.matches);
-
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
 
   if (failed) {
     return (
@@ -33,13 +21,11 @@ const ProjectMedia = ({ project }) => {
     );
   }
 
-  const src = `${process.env.PUBLIC_URL}/projects/${project.gif}`;
-
   return (
-    <figure className="project-media">
+    <div className="project-media">
       {!loaded && <span className="project-media-skeleton" aria-hidden="true" />}
       <img
-        src={src}
+        src={`${process.env.PUBLIC_URL}/projects/${project.gif}`}
         alt={project.alt}
         className={`project-gif ${loaded ? 'is-loaded' : ''}`}
         loading="lazy"
@@ -47,118 +33,135 @@ const ProjectMedia = ({ project }) => {
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
       />
-      {reduceMotion && (
-        <figcaption className="project-media-note">
-          Animation reduced by your system settings — open the project link for the full demo.
-        </figcaption>
-      )}
-    </figure>
+    </div>
+  );
+};
+
+const ProjectCard = ({ project, index }) => {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(prefersReducedMotion);
+
+  // Each card watches itself. Observing the whole section used to break once
+  // the list grew: with a tall section the intersection ratio can never reach
+  // the threshold on a short viewport, so nothing ever revealed. A card is
+  // always smaller than the screen, and once shown it stays shown.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || shown) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShown(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shown]);
+
+  return (
+    <article
+      ref={ref}
+      className={`project-card ${shown ? 'is-shown' : ''}`}
+      style={{ '--i': index % 2 }}
+    >
+      <Link className="project-media-link" to={project.detail ? `/projects/${project.slug}` : '#'}
+            tabIndex={project.detail ? 0 : -1} aria-hidden={project.detail ? undefined : true}>
+        <ProjectMedia project={project} />
+      </Link>
+
+      <div className="project-body">
+        <p className="project-meta">
+          <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
+          {project.period && <span>{project.period}</span>}
+          <span>{project.role}</span>
+        </p>
+
+        <h3 className="project-title">
+          {project.title}
+          {project.badge && <span className="project-badge">{project.badge}</span>}
+        </h3>
+
+        <p className="project-description">{project.description}</p>
+
+        {project.metrics && (
+          <dl className="project-metrics">
+            {project.metrics.map((metric) => (
+              <div className="project-metric" key={metric.label}>
+                <dt className="project-metric-value">{metric.value}</dt>
+                <dd className="project-metric-label">{metric.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <ul className="project-tags">
+          {project.tags.map((tag) => (
+            <li className="project-tag" key={tag}>{tag}</li>
+          ))}
+        </ul>
+
+        <div className="project-actions">
+          {project.detail && (
+            <Link className="project-link" to={`/projects/${project.slug}`}>
+              Read the case study &rarr;
+            </Link>
+          )}
+          {project.link && (
+            <a className="project-link project-link-external" href={project.link}
+               target="_blank" rel="noopener noreferrer">
+              {project.linkLabel || 'View project'} &rarr;
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   );
 };
 
 const Projects = () => {
-  const projectsRef = useRef(null);
+  const headingRef = useRef(null);
+  const [headingShown, setHeadingShown] = useState(prefersReducedMotion);
 
   useEffect(() => {
+    const el = headingRef.current;
+    if (!el || headingShown || typeof IntersectionObserver === 'undefined') {
+      setHeadingShown(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const title = entry.target.querySelector('.pagetitle');
-            if (title) {
-              title.classList.add('animate-fade-up');
-            }
-
-            const cards = entry.target.querySelectorAll('.project-card');
-            cards.forEach((card, index) => {
-              setTimeout(() => {
-                card.classList.add('animate-fade-up');
-              }, 200 * (index + 1));
-            });
-          } else {
-            const elements = entry.target.querySelectorAll('.pagetitle, .project-card');
-            elements.forEach((element) => {
-              element.classList.remove('animate-fade-up');
-            });
-          }
-        });
+        if (entries.some((e) => e.isIntersecting)) {
+          setHeadingShown(true);
+          observer.disconnect();
+        }
       },
-      {
-        threshold: 0.15,
-      }
+      { threshold: 0 }
     );
-
-    if (projectsRef.current) {
-      observer.observe(projectsRef.current);
-    }
-
+    observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [headingShown]);
 
   return (
-    <div className="container projects-section" ref={projectsRef}>
-      <div className="pagetitle">
-        <div></div>
-        <div>
-          <h2>Selected <br />Projects</h2>
-        </div>
-        <div></div>
-      </div>
+    <div className="container projects-section">
+      <header ref={headingRef} className={`projects-heading ${headingShown ? 'is-shown' : ''}`}>
+        <span className="section-eyebrow">Selected work</span>
+        <h2>Projects</h2>
+        <p className="projects-count">{PROJECTS.length} shipped</p>
+      </header>
 
-      <div className="projects-list">
-        {PROJECTS.map((project) => (
-          <article className="project-card row align-items-center" key={project.id}>
-            <div className="col-12 col-lg-6 project-media-col">
-              <ProjectMedia project={project} />
-            </div>
-
-            <div className="col-12 col-lg-6 project-content">
-              {project.period && <h4 className="project-period">{project.period}</h4>}
-              <h3 className="project-title">
-                {project.title}
-                {project.badge && <span className="project-badge">{project.badge}</span>}
-              </h3>
-              <h5 className="project-role">{project.role}</h5>
-              <p className="project-description">{project.description}</p>
-
-              {project.metrics && (
-                <dl className="project-metrics">
-                  {project.metrics.map((metric) => (
-                    <div className="project-metric" key={metric.label}>
-                      <dt className="project-metric-value">{metric.value}</dt>
-                      <dd className="project-metric-label">{metric.label}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-
-              <ul className="project-tags">
-                {project.tags.map((tag) => (
-                  <li className="project-tag" key={tag}>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="project-actions">
-                {project.detail && (
-                  <Link className="project-link" to={`/projects/${project.slug}`}>
-                    Read the case study →
-                  </Link>
-                )}
-                {project.link && (
-                  <a
-                    className="project-link project-link-external"
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {project.linkLabel || 'View project'} →
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
+      <div className="projects-grid">
+        {PROJECTS.map((project, i) => (
+          <ProjectCard key={project.id} project={project} index={i} />
         ))}
       </div>
     </div>

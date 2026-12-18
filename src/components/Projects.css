@@ -1,71 +1,101 @@
-/* Projects.css */
+/* Projects.css — a two-column editorial grid. */
 .projects-section {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 60px var(--page-gutter);
+  padding: 96px var(--page-gutter);
 }
 
-.projects-section .pagetitle {
-  text-align: center;
-  font-family: var(--font-display);
+/* ---------- Heading ---------- */
+.projects-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 56px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--color-rule);
   opacity: 0;
-  transform: translateY(-20px);
+  transform: translateY(-16px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  will-change: opacity, transform;
 }
 
-.projects-section .pagetitle.animate-fade-up {
+.projects-heading.is-shown {
   opacity: 1;
   transform: translateY(0);
 }
 
-.projects-section .pagetitle h2 {
-  font-size: 3rem;
+.projects-heading .section-eyebrow {
+  grid-column: 1;
 }
 
-.projects-list {
-  margin-top: 40px;
+.projects-heading h2 {
+  grid-column: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  margin: 0;
+}
+
+.projects-count {
+  grid-column: 2;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin: 0 0 6px;
+}
+
+/* ---------- Grid ---------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 72px 48px;
 }
 
 .project-card {
-  margin-bottom: 70px;
+  display: flex;
+  flex-direction: column;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  will-change: opacity, transform;
+  /* alternate the entry direction so the grid assembles rather than marches */
+  transform: translateY(26px) translateX(calc(var(--i) * 10px - 5px));
+  transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+              transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.project-card.animate-fade-up {
+.project-card.is-shown {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-.project-card:last-child {
-  margin-bottom: 0;
-}
-
-/* Alternate the media/content sides on wide screens */
-@media (min-width: 992px) {
-  .project-card:nth-child(even) .project-media-col {
-    order: 2;
-  }
-
-  .project-card:nth-child(even) .project-content {
-    order: 1;
+/* The second column sits lower, so the eye moves diagonally down the page
+   instead of reading two rigid columns. */
+@media (min-width: 900px) {
+  .project-card:nth-child(even) {
+    margin-top: 64px;
   }
 }
 
 /* ---------- Media ---------- */
+.project-media-link {
+  display: block;
+  text-decoration: none;
+}
+
 .project-media {
   position: relative;
-  margin: 0;
   border-radius: 14px;
   overflow: hidden;
   background-color: #e5d7b8;
-  box-shadow: 0 10px 30px rgba(93, 65, 37, 0.18);
+  box-shadow: 0 10px 30px rgba(93, 65, 37, 0.16);
   aspect-ratio: 16 / 10;
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.project-media-link:hover .project-media,
+.project-media-link:focus-visible .project-media {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(93, 65, 37, 0.26);
 }
 
 .project-gif {
@@ -74,16 +104,10 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.4s ease-in, transform 0.4s ease-out;
+  transition: opacity 0.4s ease-in;
 }
 
-.project-gif.is-loaded {
-  opacity: 1;
-}
-
-.project-media:hover .project-gif.is-loaded {
-  transform: scale(1.02);
-}
+.project-gif.is-loaded { opacity: 1; }
 
 .project-media-skeleton {
   position: absolute;
@@ -94,12 +118,8 @@
 }
 
 @keyframes project-shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
-  }
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
 }
 
 .project-media-empty {
@@ -111,93 +131,60 @@
 }
 
 .project-media-empty-label {
-  font-size: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #8a6c4a;
 }
 
-.project-media-note {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: 0;
-  padding: 8px 12px;
-  font-size: 0.8rem;
-  color: #f0e6ce;
-  background-color: rgba(93, 65, 37, 0.82);
+/* ---------- Body ---------- */
+.project-body {
+  padding-top: 22px;
 }
 
-/* ---------- Content ---------- */
-.project-content {
-  padding: 24px 20px;
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
-.project-content h4,
-.project-content h3,
-.project-content h5,
-.project-content p {
-  margin: 5px 0;
-}
-
-.project-period {
-  color: #555;
+.project-index {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-ink);
+  opacity: 0.45;
 }
 
 .project-title {
-  font-weight: bold;
-}
-
-.project-role {
-  color: #555;
-}
-
-.project-description {
-  color: #5d4125;
-}
-
-/* ---------- Metrics ---------- */
-.project-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 40px;
-  margin: 20px 0 0;
-}
-
-.project-metric {
-  min-width: 0;
-}
-
-.project-metric-value {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--color-ink);
+  margin: 0 0 12px;
 }
 
-.project-metric-label {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-  margin: 6px 0 0;
-}
-
-/* Small capability marker set beside a project title, e.g. AI. */
 .project-badge {
   display: inline-block;
   vertical-align: middle;
-  margin-left: 12px;
+  margin-left: 11px;
   padding: 3px 10px;
   border: 1px solid rgba(93, 65, 37, 0.45);
   border-radius: 999px;
   background-color: rgba(93, 65, 37, 0.08);
   font-family: var(--font-body);
-  font-size: 0.62em;
+  font-size: 0.56em;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -205,39 +192,81 @@
   translate: 0 -0.18em;
 }
 
+/* Clamped here, told in full on the project's own page. */
+.project-description {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.15vw, 1.03rem);
+  line-height: 1.62;
+  color: var(--color-body);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Metrics ---------- */
+.project-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  margin: 18px 0 0;
+}
+
+.project-metric-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.project-metric-label {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin: 5px 0 0;
+}
+
+/* ---------- Tags & actions ---------- */
 .project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
   list-style: none;
   padding: 0;
-  margin: 16px 0 0;
+  margin: 18px 0 0;
 }
 
 .project-tag {
-  padding: 5px 12px;
-  border: 1px solid rgba(93, 65, 37, 0.3);
+  padding: 4px 11px;
+  border: 1px solid var(--color-rule);
   border-radius: 999px;
-  font-size: 0.85rem;
-  color: #5d4125;
   background-color: rgba(255, 255, 255, 0.35);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  color: var(--color-body);
 }
 
 .project-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 26px;
-  margin-top: 18px;
+  gap: 8px 24px;
+  margin-top: 20px;
 }
 
 .project-link {
-  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #5d4125;
+  color: var(--color-body);
   text-decoration: none;
   border-bottom: 1px solid rgba(93, 65, 37, 0.4);
-  transition: color 0.3s ease, border-color 0.3s ease;
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .project-link-external {
@@ -252,106 +281,30 @@
   border-color: #3d2a17;
 }
 
-/* ---------- Responsive typography, mirroring Experience.css ---------- */
-@media (max-width: 767px) {
-  .project-media-col {
-    margin-bottom: 8px;
+/* ---------- Responsive ---------- */
+@media (max-width: 899px) {
+  .projects-section { padding: 64px var(--page-gutter); }
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
   }
 
-  .project-content {
-    padding: 16px 12px;
-    text-align: center;
-  }
-
-  .project-tags {
-    justify-content: center;
-  }
-
-  .project-actions {
-    justify-content: center;
-  }
+  .projects-heading { margin-bottom: 40px; }
 }
 
-@media (min-width: 756px) and (max-width: 990px) {
-  .projects-section .pagetitle h2 {
-    font-size: 4.2rem;
-  }
-
-  .project-period {
-    font-size: 1.4rem;
-  }
-
-  .project-title {
-    font-size: 2.1rem;
-  }
-
-  .project-role {
-    font-size: 1.1rem;
-  }
-
-  .project-description {
-    font-size: 1.2rem;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1200px) {
-  .projects-section .pagetitle h2 {
-    font-size: 4.8rem;
-  }
-
-  .project-period {
-    font-size: 1.5rem;
-  }
-
-  .project-title {
-    font-size: 2.2rem;
-  }
-
-  .project-role {
-    font-size: 1.2rem;
-  }
-
-  .project-description {
-    font-size: 1.3rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  .projects-section .pagetitle h2 {
-    font-size: 6rem;
-  }
-
-  .project-period {
-    font-size: 1.9rem;
-  }
-
-  .project-title {
-    font-size: 2.6rem;
-  }
-
-  .project-role {
-    font-size: 1.4rem;
-  }
-
-  .project-description {
-    font-size: 1.5rem;
-  }
-}
-
-/* Respect reduced-motion preferences for the section's own animation */
 @media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .projects-section .pagetitle {
+  .projects-heading,
+  .project-card {
     transition: none;
     opacity: 1;
     transform: none;
   }
 
-  .project-media-skeleton {
-    animation: none;
-  }
+  .project-media,
+  .project-gif { transition: none; }
 
-  .project-media:hover .project-gif.is-loaded {
-    transform: none;
-  }
+  .project-media-link:hover .project-media { transform: none; }
+
+  .project-media-skeleton { animation: none; }
 }
