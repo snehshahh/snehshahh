@@ -12,7 +12,6 @@ These are referenced by the `gif` field of each entry in `src/components/Project
 | ------------------- | --------------------------------- |
 | `crisscross.gif`    | Crisscross                        |
 | `analytics-hub.gif` | Analytics Hub                     |
-| `reel-bot.gif`      | Reel Link Bot                     |
 | `ipo-milega.gif`    | IPO Milega                        |
 | `hiking-alert.gif`  | Hiking Alert Platform             |
 | `linkers-db.gif`    | Linker's DB                       |
@@ -24,10 +23,9 @@ says which is which:
 - `crisscross.gif` is a capture of the running app.
 - `ipo-milega.gif` and `hiking-alert.gif` are composed from screenshots of the
   live products, cross-faded rather than filmed.
-- `linkers-db.gif`, `analytics-hub.gif` and `reel-bot.gif` are decorative marks,
-  not product screens. Analytics Hub needs Google and PostHog credentials to show
-  anything, and the bot's only surface is a dashboard behind an Instagram login,
-  so neither could honestly be screen-recorded here. If a real
+- `linkers-db.gif` and `analytics-hub.gif` are decorative marks, not product
+  screens. Analytics Hub needs Google and PostHog credentials to show anything,
+  so it could not honestly be screen-recorded here. If a real
   recording replaces it, update that project's `alt` text to match.
 - `blip.png` is the client's own logo, published with their permission. It is
   a still, not an animation — the `gif` field just holds a filename, so any

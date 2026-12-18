@@ -109,47 +109,6 @@ const PROJECTS = [
   },
 
   {
-    id: 'reel-bot',
-    slug: 'reel-bot',
-    title: 'Reel Link Bot',
-    role: 'Personal Project · Automation',
-    period: '2026',
-    gif: 'reel-bot.gif',
-    alt: 'An animated mark for Reel Link Bot rather than a screen capture: a phone outline in which a reel plays, a keyword comment is typed, and a link returns.',
-    description:
-      'Creators post reels that say "comment GUIDE and I\u2019ll DM you the link". Forward one to this bot instead: it reads the caption, works out the keyword, follows and comments for you, then taps through the creator\u2019s multi-step auto-DM until a real link appears and forwards it back. Links are cached, so the next person asking for the same reel gets it instantly. It also paces itself like a person \u2014 quiet hours, uneven timing and idle browsing \u2014 and streams what it is doing to a live dashboard.',
-    tags: ['Python', 'instagrapi', 'Automation', 'Railway'],
-    detail: {
-      tagline: 'Forward it a reel; it does the commenting, the waiting and the button-tapping for you.',
-      overview: [
-        'A whole genre of reel ends with "comment GUIDE and I\u2019ll DM you the link". Doing that means commenting publicly under your own name, following someone you did not want to follow, then tapping through a chain of automated messages before a link finally arrives.',
-        'This bot absorbs all of it. You DM it the reel; its account does the commenting and the following, works through whatever button maze the creator\u2019s automation puts up, and sends back only the thing you wanted. Ask for a reel someone already requested and the cached link comes straight back, with no second comment.',
-      ],
-      highlights: [
-        { title: 'Reads the ask out of the caption', body: 'It parses the reel\u2019s caption to find the keyword the creator wants commented \u2014 GUIDE, LINK, whatever it happens to be \u2014 rather than being told each time.' },
-        { title: 'Taps through the maze', body: 'Creator automations run multi-step button flows: tap below, then follow me first, then here is the link. The bot picks the button most likely to lead to a link, skips the "no" and "later" branches, and only messages you when a real link button appears.' },
-        { title: 'Answers instantly the second time', body: 'Every resolved link is cached against its reel, so a repeat request is served immediately and no new comment is posted.' },
-        { title: 'Behaves like a person, not a script', body: 'It sleeps through configured quiet hours, checks DMs at uneven intervals, takes breaks, and between jobs it idly browses \u2014 feed, stories, Explore, searches with the occasional typo \u2014 picking a different activity level each day.' },
-        { title: 'A dashboard that mirrors the phone', body: 'A live page renders a phone showing what the account is doing right now: the reel being watched with its progress bar, a search being typed, the comment being posted, the DM buttons being tapped. Idle shows an inbox; quiet hours show a lock screen.' },
-        { title: 'Honest about the risk', body: 'The human-paced behaviour lowers the chance of the account being flagged. The project says plainly that it cannot remove it.' },
-      ],
-      stack: [
-        { group: 'Bot', items: ['Python 3.11', 'instagrapi', 'Session reuse', 'python-dotenv'] },
-        { group: 'Behaviour', items: ['Quiet hours', 'Randomised browsing', 'Per-day activity levels', 'Typing delays'] },
-        { group: 'Surface', items: ['Live dashboard', 'Phone mirror view', 'Image proxy', 'Password-gated'] },
-        { group: 'Delivery', items: ['Railway', 'Unit tests'] },
-      ],
-      contributions: [
-        'Built the whole bot: the DM intake, caption parsing, commenting and follow flow, and the link cache.',
-        'Wrote the traversal that works through a creator\u2019s multi-step auto-DM, choosing the button most likely to reach a link and ignoring dead ends.',
-        'Built the human-pacing layer \u2014 quiet hours, irregular check intervals, breaks and randomised browsing sessions \u2014 so the account does not read as a script.',
-        'Built the live dashboard, including the phone view that mirrors each action, and the proxy that serves Instagram thumbnails the dashboard could not otherwise display.',
-      ],
-      note: 'The repository is private, so this page describes the build rather than linking to the source.',
-    },
-  },
-
-  {
     id: 'ipomilega',
     slug: 'ipo-milega',
     title: 'IPO Milega',

@@ -33,6 +33,7 @@ const ProfileCard = () => {
         <img src={heroBackdrop} alt="" />
       </div>
       <div className="hero-tint" aria-hidden="true" />
+      <div className="hero-grain" aria-hidden="true" />
 
       <h1 className="hero-name">
         <span className="hero-line"><span>Sneh</span></span>
